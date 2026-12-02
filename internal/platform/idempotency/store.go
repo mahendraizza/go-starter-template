@@ -1,9 +1,11 @@
 package idempotency
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json/jsontext"
 	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
@@ -119,10 +121,10 @@ func (s *Store) Complete(ctx context.Context, tenantID uuid.UUID, key string, st
 // Fingerprint menghitung hash dari method, path, dan body yang dikanonikalisasi.
 func Fingerprint(method, path string, body []byte) string {
 	canonical := body
-	var v any
-	if len(body) > 0 && jsonv2.Unmarshal(body, &v) == nil {
-		if b, err := jsonv2.Marshal(v); err == nil {
-			canonical = b
+	if len(body) > 0 {
+		val := jsontext.Value(bytes.Clone(body))
+		if val.Canonicalize(jsontext.CanonicalizeRawInts(false)) == nil {
+			canonical = []byte(val)
 		}
 	}
 	sum := sha256.Sum256([]byte(method + "\n" + path + "\n" + string(canonical)))

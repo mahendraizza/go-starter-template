@@ -9,7 +9,6 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/mahendraizza/go-service-starter/internal/config"
@@ -17,9 +16,7 @@ import (
 	"github.com/mahendraizza/go-service-starter/internal/platform/auth"
 	"github.com/mahendraizza/go-service-starter/internal/platform/db"
 	"github.com/mahendraizza/go-service-starter/internal/platform/httpserver"
-	"github.com/mahendraizza/go-service-starter/internal/platform/httpserver/middleware"
 	"github.com/mahendraizza/go-service-starter/internal/platform/idempotency"
-	"github.com/mahendraizza/go-service-starter/internal/platform/requestid"
 )
 
 type Container struct {
@@ -67,18 +64,14 @@ func New(ctx context.Context, cfg config.Config, log *slog.Logger) (*Container, 
 	tx := db.NewTxManager(pool)
 	idem := idempotency.NewStore(pool, cfg.DB.IdempotencyTTL)
 
-	router := chi.NewRouter()
-	router.Use(requestid.Middleware)
-	router.Use(middleware.MaxBytes(cfg.HTTP.MaxBodyBytes))
-	router.Use(middleware.SecurityHeaders)
-
-	if err := registerModules(router, orders.Deps{
+	router, err := NewRouter(cfg, orders.Deps{
 		Pool:        pool,
 		Tx:          tx,
 		Auth:        verifier,
 		Idempotency: idem,
 		Logger:      log,
-	}); err != nil {
+	})
+	if err != nil {
 		pool.Close()
 		return nil, err
 	}

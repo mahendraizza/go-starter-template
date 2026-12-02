@@ -127,12 +127,6 @@ func (r *Repository) List(ctx context.Context, tenantID uuid.UUID, cursor *uuid.
 
 func (r *Repository) ReplaceLineItems(ctx context.Context, order *domain.Order, expectedRevision int64) error {
 	q := r.queries(ctx)
-	if err := q.DeleteLineItems(ctx, toPGUUID(order.ID)); err != nil {
-		return fmt.Errorf("delete line items: %w", err)
-	}
-	if err := r.insertLineItems(ctx, q, order.ID, order.LineItems); err != nil {
-		return err
-	}
 	row, err := q.UpdateOrderState(ctx, sqlcgen.UpdateOrderStateParams{
 		TenantID:   toPGUUID(order.TenantID),
 		ID:         toPGUUID(order.ID),
@@ -145,6 +139,12 @@ func (r *Repository) ReplaceLineItems(ctx context.Context, order *domain.Order, 
 	}
 	if err != nil {
 		return fmt.Errorf("update order: %w", err)
+	}
+	if err := q.DeleteLineItems(ctx, toPGUUID(order.ID)); err != nil {
+		return fmt.Errorf("delete line items: %w", err)
+	}
+	if err := r.insertLineItems(ctx, q, order.ID, order.LineItems); err != nil {
+		return err
 	}
 	applyRow(order, row)
 	return nil

@@ -3,10 +3,14 @@ package idempotency
 import "testing"
 
 func TestFingerprintCanonicalJSON(t *testing.T) {
-	a := Fingerprint("POST", "/orders", []byte(`{"currency":"IDR","line_items":[]}`))
-	b := Fingerprint("POST", "/orders", []byte("{\n  \"line_items\": [],\n  \"currency\": \"IDR\"\n}"))
-	if a != b {
-		t.Fatalf("canonical fingerprints differ: %s vs %s", a, b)
+	bodyA := []byte(`{"currency":"IDR","line_items":[{"product_id":"01900000-0000-7000-8000-000000000001","quantity":2,"unit_price_minor":10000}]}`)
+	bodyB := []byte("{\n  \"line_items\": [\n    { \"unit_price_minor\": 10000, \"quantity\": 2, \"product_id\": \"01900000-0000-7000-8000-000000000001\" }\n  ],\n  \"currency\": \"IDR\"\n}")
+	for i := range 50 {
+		a := Fingerprint("POST", "/orders", bodyA)
+		b := Fingerprint("POST", "/orders", bodyB)
+		if a != b {
+			t.Fatalf("iteration %d: canonical fingerprints differ: %s vs %s", i, a, b)
+		}
 	}
 }
 
