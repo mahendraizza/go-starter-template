@@ -1,0 +1,27 @@
+# Local issue and spec workspace (local-markdown tracker)
+.scratch/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Build output
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+
+# Coverage and profiling
+coverage.*
+*.prof
+*.pprof
+
+# Reference PDFs (large and/or copyrighted)
+*.pdf
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

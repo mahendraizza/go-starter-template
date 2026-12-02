@@ -1,0 +1,31 @@
+version: "2"
+
+linters:
+  enable:
+    - depguard
+    - sloglint
+  settings:
+    depguard:
+      rules:
+        domain:
+          files:
+            - "**/internal/modules/*/domain/**/*.go"
+          deny:
+            - pkg: "net/http"
+            - pkg: "github.com/go-chi/chi"
+            - pkg: "github.com/jackc/pgx"
+            - pkg: "github.com/valkey-io/valkey-go"
+            - pkg: "aidanwoods.dev/go-paseto"
+            - pkg: "github.com/mahendraizza/go-service-starter/internal/platform"
+        usecase:
+          files:
+            - "**/internal/modules/*/usecase/**/*.go"
+          deny:
+            - pkg: "net/http"
+            - pkg: "github.com/go-chi/chi"
+            - pkg: "github.com/jackc/pgx"
+            - pkg: "github.com/valkey-io/valkey-go"
+    sloglint:
+      no-global: "all"
+      context: "all"
+      static-msg: true

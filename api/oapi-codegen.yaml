@@ -1,0 +1,8 @@
+package: oapi
+generate:
+  models: true
+  chi-server: true
+  strict-server: true
+output: internal/modules/orders/adapter/in/http/oapi/orders.gen.go
+output-options:
+  skip-prune: true

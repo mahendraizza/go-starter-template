@@ -1,0 +1,14 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    schema: "migrations/orders/"
+    queries: "internal/modules/orders/adapter/out/postgres/query/"
+    gen:
+      go:
+        package: "sqlcgen"
+        out: "internal/modules/orders/adapter/out/postgres/sqlcgen"
+        sql_package: "pgx/v5"
+        emit_interface: true
+        emit_empty_slices: true
+        output_db_file_name: "db.go"
+        output_models_file_name: "models.go"

@@ -1,0 +1,9 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    schema: "migrations/orders/"
+    queries: "internal/modules/orders/adapter/out/postgres/query/"
+    database:
+      uri: "${SQLC_VET_DB_URI}"
+    rules:
+      - sqlc/db-prepare
