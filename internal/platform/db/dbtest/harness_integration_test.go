@@ -89,7 +89,7 @@ func TestDropForceCleanupRemovesCloneWithOpenSession(t *testing.T) {
 	t.Parallel()
 
 	var (
-		clonedDB string
+		clonedDB  string
 		lingering *pgx.Conn
 	)
 	t.Cleanup(func() {

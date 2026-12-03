@@ -1,0 +1,17 @@
+minimum_samples: 6
+
+groups:
+  - name: orders-create
+    benchmarks:
+      - BenchmarkOrders/Create
+    max_bytes_per_op_delta: 64
+  - name: orders-get
+    benchmarks:
+      - BenchmarkOrders/Get
+    max_bytes_per_op_delta: 64
+  - name: orders-list
+    benchmarks:
+      - BenchmarkOrders/List
+    max_bytes_per_op_delta: 32
+
+waivers: []

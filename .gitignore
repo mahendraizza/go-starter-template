@@ -13,6 +13,9 @@
 *.test
 *.out
 
+# Benchmark gate workspace
+/.bench/
+
 # Coverage and profiling
 coverage.*
 *.prof
