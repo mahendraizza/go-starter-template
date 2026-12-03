@@ -2,7 +2,7 @@ GO ?= go
 GOBIN ?= $(HOME)/go/bin
 BIN ?= bin
 
-.PHONY: all build test test-integration run up down migrate sqlc oapi lint check token
+.PHONY: all build test test-integration run up down migrate sqlc sqlc-vet sqllint oapi lint check token
 
 all: check
 
@@ -32,6 +32,9 @@ sqlc:
 
 sqlc-vet:
 	SQLC_VET_DB_URI="$${SQLC_VET_DB_URI:?set SQLC_VET_DB_URI}" $(GOBIN)/sqlc vet -f sqlc.vet.yaml
+
+sqllint:
+	CGO_ENABLED=0 $(GO) run ./cmd/sqllint
 
 oapi:
 	$(GOBIN)/oapi-codegen -config api/oapi-codegen.yaml api/openapi/orders.yaml

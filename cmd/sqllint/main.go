@@ -2,12 +2,25 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"os"
 )
 
-// TODO(M1): implement AST based SELECT */UPDATE-without-WHERE checks using
-// wasilibs/go-pgquery and the recursive EXPLAIN walker.
 func main() {
-	fmt.Fprintln(os.Stderr, "sqllint: scaffold only; AST checks are not implemented yet")
-	os.Exit(0)
+	os.Exit(run(os.Args[1:], os.Stderr))
+}
+
+func run(args []string, stderr io.Writer) int {
+	violations, err := LintPaths(args)
+	if err != nil {
+		fmt.Fprintf(stderr, "sqllint: %v\n", err)
+		return 1
+	}
+	if len(violations) > 0 {
+		for _, v := range violations {
+			fmt.Fprintln(stderr, v.String())
+		}
+		return 1
+	}
+	return 0
 }
