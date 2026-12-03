@@ -20,12 +20,12 @@ Sudah jalan:
 - Unit test dan smoke test manual (create, replay, 401/403/404, 409/412/422/428).
 - Gate EXPLAIN rekursif (`cmd/explaingate`): seed 100.000 baris + `ANALYZE`, menolak Seq Scan pada tabel besar.
 - Gate benchmark (`cmd/benchgate`): `allocs/op` +0 dan `B/op` per grup dari `benchgate.yaml`, dengan waiver berplafon dan bertanggal.
+- Workflow CI `.github/workflows/ci.yml`: lint, SQL, test, EXPLAIN, bench, security, dan license/SBOM; semua action dipin ke commit SHA.
 - Compose PostgreSQL 17 dan Makefile dasar.
 
 Belum diimplementasikan (masih stub atau M2):
 
 - `cmd/scaffold`.
-- Workflow GitHub Actions (SHA-pinned).
 - Valkey/NATS/River/OTel/gRPC (profil `full`/M2).
 
 ## Prasyarat
