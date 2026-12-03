@@ -2,7 +2,7 @@ GO ?= go
 GOBIN ?= $(HOME)/go/bin
 BIN ?= bin
 
-.PHONY: all build test test-integration run up down migrate sqlc sqlc-vet sqllint oapi lint check token
+.PHONY: all build test test-integration run up down migrate sqlc sqlc-vet sqllint explaingate oapi lint check token
 
 all: check
 
@@ -35,6 +35,9 @@ sqlc-vet:
 
 sqllint:
 	CGO_ENABLED=0 $(GO) run ./cmd/sqllint
+
+explaingate:
+	TEST_DATABASE_URL="$${TEST_DATABASE_URL:?set TEST_DATABASE_URL}" $(GO) run ./cmd/explaingate
 
 oapi:
 	$(GOBIN)/oapi-codegen -config api/oapi-codegen.yaml api/openapi/orders.yaml

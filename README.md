@@ -18,12 +18,12 @@ Sudah jalan:
 - Idempotency-Key per tenant + `If-Match`/strong ETag.
 - Slice `orders` end-to-end: sqlc, oapi-codegen strict, handler HTTP.
 - Unit test dan smoke test manual (create, replay, 401/403/404, 409/412/422/428).
+- Gate EXPLAIN rekursif (`cmd/explaingate`): seed 100.000 baris + `ANALYZE`, menolak Seq Scan pada tabel besar.
 - Compose PostgreSQL 17 dan Makefile dasar.
 
 Belum diimplementasikan (masih stub atau M2):
 
-- `cmd/sqllint` (AST), `cmd/benchgate`, `cmd/scaffold`.
-- Suite integration test testcontainers.
+- `cmd/benchgate`, `cmd/scaffold`.
 - Workflow GitHub Actions (SHA-pinned).
 - Valkey/NATS/River/OTel/gRPC (profil `full`/M2).
 
@@ -42,12 +42,13 @@ make migrate     # migrasi Goose
 make run         # API di HTTP_ADDR, ops di OPS_ADDR
 make test        # unit test
 make test-integration  # testcontainers PostgreSQL
+TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/gate?sslmode=disable make explaingate  # gate EXPLAIN (destruktif)
 ```
 
 ## Struktur
 
 ```
-cmd/                 # entrypoint: api, migrate, sqllint, benchgate, devtoken, scaffold
+cmd/                 # entrypoint: api, migrate, sqllint, explaingate, benchgate, devtoken, scaffold
 internal/
   app/               # composition root, kontrak Module, registrasi eksplisit
   config/            # ENV fail-fast + Validate()
